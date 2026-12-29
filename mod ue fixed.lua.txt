@@ -7,35 +7,6 @@ end
 -- Autoload from locaal source is intentionally disabled.
 -- No artificial 20-second boot delay.
 
---[[
-	WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
-]]
---[[
-the fuck is swish's ac bypass vro :sob:
-add me on discord: 2hbj
---]]
-
-local lp = cloneref(game:GetService("Players")).LocalPlayer
-local oldKick = lp.Kick
-
-local mtHook
-mtHook = hookfunction(getrenv().setmetatable, newcclosure(function(t, mt)
-    if mt and type(mt) == "table" and rawget(mt, "__mode") then
-        local mode = rawget(mt, "__mode")
-        if mode == "kv" or mode == "v" or mode == "k" then
-            if debug.traceback():find("MiscellaneousController") or debug.traceback():find("CameraSecurity") or debug.traceback():find("AnalyticsPipelineController") then
-                return mtHook({1,2,3}, {})
-            end
-        end
-    end
-    return mtHook(t, mt)
-end))
-
-hookfunction(oldKick, newcclosure(function(self, ...)
-    if self == lp then return end
-    return oldKick(self, ...)
-end))
-
 
 local function __yokai_guarded_member(receiver, member, vmPc, prototype, templateId)
     -- VM PC is passed for nonfatal, targeted diagnosis of permission failures.
